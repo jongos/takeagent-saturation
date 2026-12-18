@@ -79,3 +79,8 @@ test('new revision changes fingerprint; invalid amounts/dates fail', () => {
   assert.throws(()=>previewTotals({...payload,computedAt:'invalid'},context),/date/);
   assert.throws(()=>previewTotals({...payload,totals:{estimate:{amount:NaN,currency:'USD'}}},{...context,phaseMap:{originalBudget:'estimate'}}),/amount/);
 });
+test('malformed scope and currency cannot masquerade as unfiltered totals',()=>{
+ for(const filter of [[],false,0,'',null,{account:'partial'}])assert.throws(()=>previewTotals({...payload,filter},context),/Filtered/);
+ assert.throws(()=>previewTotals({...payload,totals:{...payload.totals,actual:{amount:1,currency:['USD']}}},context),/amount/);
+ assert.equal(previewTotals({...payload,filter:{}},context).snapshot.costs.actuals.amount,-2);
+});

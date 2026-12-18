@@ -57,3 +57,7 @@ Validation: `npm ci`, `npm run lint:syntax`, `npm audit --audit-level=high`, and
 At owner approval, replaced implicit proprietary status with the MediaHedge License as the root `LICENSE` file, set `package.json` to `SEE LICENSE IN LICENSE`, and documented the license and TakeAgent Terms linkage in `README.md`. No third-party license notices were changed. No adapter, transport, or integration behavior changed.
 
 Validation: `npm ci`, `npm run lint:syntax`, `npm audit --audit-level=high`, and `npm test` passed locally on Node 22. Hosted CI for this commit is pending. No vendor API calls, credentials, deployment, or production wiring occurred.
+
+## 2026-12-17 - Reject malformed budget filters and non-text currencies
+
+Reject ambiguous scope and currency before reconciliation. All 55 synthetic tests passed locally. Vendor totals semantics remain unverified. Publication pending.
